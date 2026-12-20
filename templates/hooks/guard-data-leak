@@ -185,10 +185,13 @@ if [ -n "${scanlist}" ]; then
         # known forge hosts are exempt; a real address at a personal or
         # company mail host (git@company-mail[.]com) is still caught because
         # its host never matches the forge alternation below.
+        # OpenSSH protocol algorithm identifiers (suffix @openssh[.]com, e.g. FIDO2 ecdsa-sk
+        # and cipher/MAC names) are protocol tokens, not email addresses.
         emails="$(printf '%s\n' "${added}" \
             | grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
             | grep -ivE 'example\.(com|org|net)|@example|noreply|no-reply|your-?(email|name)|user@host|@test|@localhost' \
-            | grep -ivE '^(git|hg|svn)@(github|gitlab|bitbucket|codeberg|sr\.ht|git\.sr\.ht)\.')"
+            | grep -ivE '^(git|hg|svn)@(github|gitlab|bitbucket|codeberg|sr\.ht|git\.sr\.ht)\.' \
+            | grep -ivE '@openssh\.com$')"
         [ -n "${emails}" ] && flag "${where}" "possible real email address (value hidden)"
     done <<FILELOOP
 ${scanlist}

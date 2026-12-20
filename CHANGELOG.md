@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## 2026-12-20 — guard-data-leak: allow-list OpenSSH algorithm identifiers
+
+### Fixed
+
+- **`templates/hooks/guard-data-leak`**: allow-listed standard OpenSSH protocol algorithm names ending in `@openssh.com` (such as FIDO2 `ecdsa-sk` and cipher/MAC identifiers) in the email-leak check to prevent false positives on SSH configurations and Ansible roles.
+
+---
+
 ## 2026-09-11 — phd-search-francophone 1.2.0: drop the licence filter, add the Mila procedure
 
 ### Fixed
